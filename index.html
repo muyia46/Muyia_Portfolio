@@ -269,31 +269,38 @@ nav a:hover {
     text-decoration: none;
 }
 
+
 footer {
-    background: navy;
+    background: linear-gradient(
+        135deg,
+        #080d24,
+        #351078
+    );
     color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 35px 20px;
     margin-top: 40px;
-    border-radius: 12px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
 footer p {
-    color: white;
-    margin: 8px 0;
+    color: #d5d5e5;
+    margin: 10px 0;
 }
 
 footer a {
     display: inline-block;
-    color: lightblue;
-    margin-top: 10px;
-    text-decoration: none;
+    color: #c084fc;
+    margin-top: 15px;
+    transition: 0.3s ease;
 }
 
 footer a:hover {
     color: white;
-    text-decoration: underline;
+    transform: translateY(-3px);
 }
+
 
 /* Responsive design for mobile devices */
 
@@ -314,12 +321,18 @@ footer a:hover {
     }
 
     nav {
+            justify-content: center;
         gap: 12px;
         padding: 12px;
     }
+        .brand {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
  
     nav a {
-        font-size: 13px;
+        font-size: 15px;
     }
 
     img {
@@ -334,18 +347,25 @@ footer a:hover {
 
 /* NEW HERO SECTION */
 
+
 .hero {
-    background: linear-gradient(120deg, #080d24, #17113c, #351078);
+    background: linear-gradient(
+        120deg,
+        #080d24,
+        #17113c,
+        #351078
+    );
     color: white;
-    min-height: 430px;
-    padding: 65px 7%;
+    min-height: 480px;
+    padding: 75px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
-    border-radius: 0;
+    gap: 45px;
+    border-radius: 0 0 20px 20px;
     margin: 0;
 }
+
 
 .hero-content {
     flex: 1;
@@ -386,11 +406,16 @@ footer a:hover {
     margin-top: 25px;
 }
 
+
 .hero-buttons a {
-    padding: 12px 22px;
+    display: inline-block;
+    padding: 13px 25px;
     border-radius: 10px;
     background: #7027ee;
     color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
 }
 
 .hero-buttons a.secondary {
@@ -400,8 +425,10 @@ footer a:hover {
 
 .hero-buttons a:hover {
     background: #a855f7;
-    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
 }
+
 
 /* LAPTOP ILLUSTRATION */
 
@@ -511,7 +538,7 @@ footer a:hover {
 
 .about-content p {
     color: #263449;
-    font-size: 16px;
+    font-size: 25px;
     line-height: 1.8;
 }
 
@@ -535,9 +562,9 @@ footer a:hover {
 
 @media (max-width: 700px) {
     .about-section {
-        flex-direction: row;
-        padding: 12px;
-        gap: 12px;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
         align-items: center;
     }
 
@@ -561,7 +588,7 @@ footer a:hover {
     }
 
     .about-content p {
-        font-size: 12px;
+        font-size: 20px;
         line-height: 1.5;
     }
 
@@ -576,20 +603,76 @@ footer a:hover {
     text-align: center;
 }
 
+
+
 .skills-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 700px;
+    margin: 25px auto;
 }
 
 .skill {
-    background: #ffffff;
-    padding: 15px 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    margin: 0;
 }
 
+.skill:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .projects-container {
+        grid-template-columns: 1fr;
+        font-size:20px ;
+    }
+}
+
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.contact-item {
+    background: #f0f5fa;
+    padding: 20px;
+    margin: 0;
+    border-radius: 12px;
+    border-left: 4px solid #7027ee;
+    font-size:20px ;
+}
+
+@media (max-width: 600px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 </style>
 </HEAD>
@@ -687,39 +770,46 @@ footer a:hover {
 </section>
 
 
-<div class="card">
-    <h2 id="skills">My Skills</h2>
+<section class="card" id="skills">
+
+    <h2>My Skills</h2>
 
     <p>My current technical skills and learning journey.</p>
 
-    <div class="skill">
-        <p>HTML</p>
-        <div class="skill-bar">
-            <div class="skill-level html"></div>
+    <div class="skills-container">
+
+        <div class="skill">
+            <p>HTML</p>
+            <div class="skill-bar">
+                <div class="skill-level html"></div>
+            </div>
         </div>
+
+        <div class="skill">
+            <p>CSS</p>
+            <div class="skill-bar">
+                <div class="skill-level css"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>C Programming</p>
+            <div class="skill-bar">
+                <div class="skill-level c"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Problem Solving</p>
+            <div class="skill-bar">
+                <div class="skill-level problem"></div>
+            </div>
+        </div>
+
     </div>
 
-    <div class="skill">
-        <p>CSS</p>
-        <div class="skill-bar">
-            <div class="skill-level css"></div>
-        </div>
-    </div>
+</section>
 
-    <div class="skill">
-        <p>C Programming</p>
-        <div class="skill-bar">
-            <div class="skill-level c"></div>
-        </div>
-    </div>
-
-    <div class="skill">
-        <p>Problem Solving</p>
-        <div class="skill-bar">
-            <div class="skill-level problem"></div>
-        </div>
-    </div>
-</div>
 
 <div class="card" id="projects">
     <h2>My Projects</h2>
@@ -728,7 +818,7 @@ footer a:hover {
         Here are some of the projects I have worked on
         during my learning journey.
     </p>
-
+<div class="projects-container">
     <div class="project">
         <h3>Personal Portfolio Website</h3>
         <p>
@@ -756,6 +846,7 @@ footer a:hover {
         <span>Coming Soon</span>
     </div>
 </div>
+</div>
 
 <div class="contact card" id="contact">
 
@@ -765,7 +856,7 @@ footer a:hover {
         I'm always happy to connect with fellow developers,
         students and technology enthusiasts.
     </p>
-
+<div class="contact-container">
     <div class="contact-item">
         <h3>Email</h3>
         <p>Let's communicate through email.</p>
@@ -777,15 +868,16 @@ footer a:hover {
     <div class="contact-item">
         <h3>GitHub</h3>
         <p>Explore my coding journey and projects.</p>
-        <a href="https://github.com.io/muyia46"
+        <a href="https://github.com/muyia46"
            target="_blank"
            rel="noopener noreferrer"
            class="contact-link">
             Visit My GitHub
         </a>
     </div>
-
 </div>
+</div>
+
 <footer>
     <p>Designed and Developed by Muyia</p>
 
